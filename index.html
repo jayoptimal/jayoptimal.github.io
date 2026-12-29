@@ -109,9 +109,17 @@ footer { background:#162642; color:#fff; }
   document.getElementById("lang-zh").addEventListener("click", function () { setLang("zh"); });
   document.getElementById("lang-en").addEventListener("click", function () { setLang("en"); });
   document.getElementById("lang-zht").addEventListener("click", function () { setLang("zht"); });
-  var saved = "zh";
-  try { saved = localStorage.getItem("joptimal-lang") || "zh"; } catch (e) {}
-  setLang(["en", "zh", "zht"].indexOf(saved) >= 0 ? saved : "zh");
+  var saved = null;
+  try { saved = localStorage.getItem("joptimal-lang"); } catch (e) {}
+  if (["en", "zh", "zht"].indexOf(saved) >= 0) {
+    setLang(saved);
+  } else {
+    var nav = (navigator.language || "en").toLowerCase();
+    var auto = "en";
+    if (/^zh-(tw|hk|mo)/.test(nav) || nav.indexOf("hant") >= 0) auto = "zht";
+    else if (nav.indexOf("zh") === 0) auto = "zh";
+    setLang(auto);
+  }
 })();
 </script>
 </body>
